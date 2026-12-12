@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Concéntrese BL - Juego de memoria para encontrar parejas de actores BL tailandeses.">
+    <title>Concéntrese BL | Thai Actors Memory Game</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+   
+
+    <main class="contenedor">
+
+        <section id="pantallaInicio">
+            <section class="bienvenida">
+                <span class="subtitulo">THAILAND · BOYS LOVE</span>
+                <h2>¿Puedes encontrar todas las parejas?</h2>
+                <p>
+                    Pon a prueba tu memoria con tus parejas BL tailandesas favoritas.
+                    Encuentra las tarjetas iguales y completa el desafío.
+                </p>
+            </section>
+
+            <section class="panel-juego">
+                <div class="panel-titulo">
+                    <span class="numero">01</span>
+                    <div>
+                        <h3>Identifícate para jugar</h3>
+                        <p>Ingresa el nombre que aparecerá en el ranking.</p>
+                    </div>
+                </div>
+
+                <label for="nombreJugador">Nombre o nickname</label>
+                <input type="text" id="nombreJugador"
+                    placeholder="Ej. ThaiFan2026" maxlength="50"
+                    autocomplete="nickname">
+<!-- Selección del modo de juego -->
+<div class="seleccion-modo">
+    <h3>¿Qué quieres jugar?</h3>
+
+    <div class="opciones-modo">
+        <button type="button" class="modo seleccionado" data-modo="actores">
+            Actores BL
+        </button>
+
+        <button type="button" class="modo" data-modo="series">
+            Series BL
+        </button>
+    </div>
+</div>
+                <div class="separador"></div>
+
+                <div class="panel-titulo">
+                    <span class="numero">02</span>
+                    <div>
+                        <h3>Selecciona la dificultad</h3>
+                        <p>Selecciona cuántas parejas quieres encontrar.</p>
+                    </div>
+                </div>
+
+                <div class="niveles">
+                    <button class="nivel seleccionado" data-nivel="facil" type="button">
+                        <span class="nivel-numero">01</span>
+                        <strong>Fácil</strong>
+                        <span>6 parejas · 12 tarjetas</span>
+                    </button>
+
+                    <button class="nivel" data-nivel="medio" type="button">
+                        <span class="nivel-numero">02</span>
+                        <strong>Medio</strong>
+                        <span>8 parejas · 16 tarjetas</span>
+                    </button>
+
+                    <button class="nivel" data-nivel="dificil" type="button">
+                        <span class="nivel-numero">03</span>
+                        <strong>Difícil</strong>
+                        <span>12 parejas · 24 tarjetas</span>
+                    </button>
+                </div>
+
+                <button class="boton-principal" id="btnComenzar" type="button">
+                    ENCONTRAR PAREJAS <span>→</span>
+                </button>
+
+                <p class="nota">
+                    Encuentra todas las parejas de tarjetas en el menor tiempo posible.
+                </p>
+            </section>
+        </section>
+
+        <!-- Tablero del juego -->
+        <section id="pantallaJuego" hidden>
+            <div class="bienvenida bienvenida-juego">
+                <span class="subtitulo">THAI BL COUPLES MEMORY CHALLENGE</span>
+                <h2>¡Encuentra las parejas BL!</h2>
+                <p id="saludoJugador">Jugador</p>
+            </div>
+
+            <div class="estadisticas">
+                <div class="estadistica">
+                    <span>TIEMPO</span>
+                    <strong id="tiempo">00:00</strong>
+                </div>
+                <div class="estadistica">
+                    <span>MOVIMIENTOS</span>
+                    <strong id="movimientos">0</strong>
+                </div>
+                <div class="estadistica">
+                    <span>PAREJAS</span>
+                    <strong id="parejas">0/6</strong>
+                </div>
+            </div>
+
+            <div id="tablero" class="tablero"></div>
+
+            <p id="mensajeJuego" class="mensaje-juego">
+                Voltea dos tarjetas y encuentra las imágenes iguales.
+            </p>
+
+            <button id="btnVolver" class="boton-secundario" type="button">
+                VOLVER AL INICIO
+            </button>
+        </section>
+
+<!-- Ranking de mejores jugadores -->
+<section id="seccionRanking" class="seccion-ranking">
+
+    <div class="encabezado-ranking">
+        <span class="subtitulo">HALL OF FAME · BL</span>
+        <h2>🏆 Mejores jugadores</h2>
+        <p>¿Quién tiene la mejor memoria?</p>
+    </div>
+
+    <div class="filtros-ranking">
+        <div>
+            <label for="rankingModo">Modalidad</label>
+            <select id="rankingModo">
+                <option value="actores">Actores BL</option>
+                <option value="series">Series BL</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="rankingNivel">Dificultad</label>
+            <select id="rankingNivel">
+                <option value="facil">Fácil</option>
+                <option value="medio">Medio</option>
+                <option value="dificil">Difícil</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="tabla-ranking">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos.</th>
+                    <th>Jugador</th>
+                    <th>Tiempo</th>
+                    <th>Movimientos</th>
+                </tr>
+            </thead>
+            <tbody id="listaRanking">
+                <tr>
+                    <td colspan="4">Cargando resultados...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="mensajeRanking" class="mensaje-ranking"></p>
+
+</section>
+
+<!-- PERFIL DEL JUGADOR -->
+<section id="seccionPerfil" class="seccion-perfil">
+
+    <div class="encabezado-perfil">
+        <span class="subtitulo">MY BL PROFILE</span>
+        <h2>💜 Mi perfil de jugador</h2>
+        <p>Consulta tu progreso y tus mejores resultados.</p>
+    </div>
+
+    <div class="consulta-perfil">
+        <p id="nombrePerfil">Identifícate para consultar tus estadísticas.</p>
+
+        <button type="button" id="btnConsultarPerfil" class="boton-principal">
+            CONSULTAR MI PERFIL
+        </button>
+    </div>
+
+    <div id="datosPerfil" hidden>
+
+        <div class="estadisticas-perfil">
+            <article class="dato-perfil">
+                <span>PARTIDAS JUGADAS</span>
+                <strong id="totalPartidas">0</strong>
+            </article>
+
+            <article class="dato-perfil">
+                <span>MEJOR TIEMPO · ACTORES</span>
+                <strong id="mejorActores">--:--</strong>
+                <small id="nivelActores"></small>
+            </article>
+
+            <article class="dato-perfil">
+                <span>MEJOR TIEMPO · SERIES</span>
+                <strong id="mejorSeries">--:--</strong>
+                <small id="nivelSeries"></small>
+            </article>
+
+            <article class="dato-perfil">
+                <span>MEJORES MARCAS</span>
+                <strong id="totalMarcas">0</strong>
+                <small>Modalidades y niveles con resultados</small>
+            </article>
+        </div>
+
+        <p id="mensajePerfil" class="mensaje-perfil"></p>
+
+    </div>
+
+</section>
+
+
+        <section class="informacion">
+            <article class="info-card">
+                <span>◷</span>
+                <h4>Tiempo</h4>
+                <p>Encuentra las parejas antes de que se acabe el tiempo.</p>
+            </article>
+            <article class="info-card">
+                <span>◎</span>
+                <h4>Movimientos</h4>
+                <p>Haz coincidir las tarjetas iguales.</p>
+            </article>
+            <article class="info-card">
+                <span>♛</span>
+                <h4>Ranking</h4>
+                <p>Consigue el mejor resultado.</p>
+            </article>
+        </section>
+
+        <footer>
+            <p>CONCÉNTRESE BL · THAI BL COUPLES MEMORY GAME</p>
+            <span>Un desafío de memoria para fans del BL tailandés.</span>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/juego.js"></script>
+    <script src="js/registro.js"></script>
+    <script src="js/ranking.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+</html>

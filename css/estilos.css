@@ -1,0 +1,873 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --marfil: #F7F4FC;
+    --blanco: #ffffff;
+    --azul: #3478B8;
+    --azul-claro: #245D91;
+    --dorado: #8054A8;
+    --texto: #302943;
+    --gris: #77738A;
+    --borde: #E5DDF0;
+
+    --morado: #54266F;
+    --morado-medio: #8054A8;
+    --lila: #B99AD8;
+    --azul-cielo: #83B8E8;
+    --lavanda: #F1EAF8;
+    --fondo-azul: #F0F5FC;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--marfil);
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--azul);
+    color: white;
+    padding: 22px max(4%, calc((100% - 1100px) / 2));
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.marca-icono {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    color: var(--dorado);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 2px;
+    font-size: 23px;
+}
+
+.encabezado p {
+    margin: 5px 0 0;
+    color: var(--dorado);
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.etiqueta {
+    color: #f1e6d2;
+    border: 1px solid rgba(185, 154, 98, .65);
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.contenedor {
+    width: min(1000px, 92%);
+    margin: 38px auto;
+}
+
+.bienvenida {
+    text-align: center;
+    margin: 0 auto 28px;
+    max-width: 720px;
+}
+
+.subtitulo {
+    color: var(--dorado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.bienvenida h2,
+h2 {
+    margin: 10px 0;
+    color: var(--azul);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 36px);
+    text-align: center;
+}
+
+.bienvenida p {
+    color: var(--gris);
+    line-height: 1.7;
+}
+
+.panel-juego {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(23, 45, 70, 0.06);
+}
+
+.panel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.numero,
+.nivel-numero {
+    color: var(--dorado);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.panel-titulo h3 {
+    margin: 0 0 4px;
+    color: var(--azul);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+}
+
+.panel-titulo p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font: inherit;
+}
+
+input:focus {
+    outline: 2px solid rgba(185, 154, 98, .35);
+    border-color: var(--dorado);
+}
+
+.separador {
+    height: 1px;
+    background: var(--borde);
+    margin: 25px 0;
+}
+
+.niveles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 15px 0 25px;
+}
+
+.nivel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--borde);
+    background: white;
+    color: var(--azul);
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.nivel strong {
+    font-size: 16px;
+}
+
+.nivel > span:last-child {
+    color: var(--gris);
+    font-size: 12px;
+}
+
+.nivel.seleccionado {
+    background: var(--azul);
+    color: white;
+    border-color: var(--dorado);
+}
+
+.nivel.seleccionado > span:last-child {
+    color: #e8e3d8;
+}
+
+.boton-principal,
+.boton-secundario {
+    display: block;
+    width: 100%;
+    padding: 15px 18px;
+    background: var(--azul);
+    color: white;
+    border: 1px solid var(--dorado);
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+.boton-principal:hover,
+.boton-secundario:hover {
+    background: var(--azul-claro);
+}
+
+.nota {
+    margin: 16px 0 0;
+    color: var(--gris);
+    font-size: 12px;
+    text-align: center;
+}
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 auto 25px;
+}
+
+.estadistica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 15px 10px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+}
+
+.estadistica span {
+    color: var(--gris);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.estadistica strong {
+    color: var(--azul);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+/* TABLERO: todas las tarjetas tendrán el mismo tamaño y quedarán alineadas */
+.tablero {
+    display: grid;
+    gap: 9px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* Cada tarjeta ocupa una celda idéntica de la cuadrícula */
+#tablero > * {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+    margin: 0 !important;
+}
+
+/* Imágenes dentro de las tarjetas: llenan el espacio sin deformarse */
+#tablero img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: inherit;
+}
+
+/* Si las tarjetas son botones, se elimina el estilo predeterminado */
+#tablero button {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    background: var(--azul);
+    cursor: pointer;
+}
+
+#tablero button:disabled {
+    cursor: default;
+}
+
+.mensaje-juego {
+    min-height: 24px;
+    margin: 22px 0;
+    color: var(--gris);
+    text-align: center;
+}
+
+.informacion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 38px 0;
+}
+
+.info-card {
+    padding: 20px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info-card > span {
+    color: var(--dorado);
+    font-size: 24px;
+}
+
+.info-card h4 {
+    margin: 8px 0 5px;
+    color: var(--azul);
+}
+
+.info-card p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+footer {
+    padding: 25px;
+    color: var(--gris);
+    font-size: 12px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0 0 7px;
+    letter-spacing: 1.2px;
+}
+
+@media (max-width: 650px) {
+    .encabezado {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .marca {
+        justify-content: center;
+    }
+
+    .panel-juego {
+        padding: 22px 18px;
+    }
+
+    .niveles {
+        grid-template-columns: 1fr;
+    }
+
+    .tablero {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .informacion {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 390px) {
+    .tablero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estadisticas {
+        gap: 7px;
+    }
+
+    .estadistica {
+        padding: 12px 5px;
+    }
+}
+/* AJUSTE UNIFORME DE FOTOGRAFÍAS BL */
+
+.carta {
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+.carta-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carta-frente,
+.carta-reverso {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.carta-reverso {
+    padding: 0 !important;
+}
+
+.carta-reverso img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center center;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none;
+}
+
+/* EFECTO DE VOLTEO DE LAS TARJETAS BL */
+
+.carta {
+    perspective: 1000px;
+    background: transparent !important;
+    border: none !important;
+}
+
+.carta-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.carta.volteada .carta-interior {
+    transform: rotateY(180deg);
+}
+
+.carta-frente,
+.carta-reverso {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.carta-frente {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(145deg, #54266F, #3478B8);
+    color: #ffffff;
+    transform: rotateY(0deg);
+}
+
+.carta-frente strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.carta-frente small {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.carta-reverso {
+    transform: rotateY(180deg);
+    background: white;
+}
+
+.carta-reverso img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center;
+    display: block;
+}
+
+/* SELECCIÓN DEL MODO DE JUEGO */
+
+.seleccion-modo {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.opciones-modo {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.modo {
+    padding: 12px 22px;
+    border: 2px solid #B99AD8;
+    border-radius: 12px;
+    background: white;
+    color: #54266F;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modo:hover {
+    transform: translateY(-2px);
+    border-color: #3478B8;
+}
+
+.modo.seleccionado {
+    background: linear-gradient(120deg, #54266F, #3478B8);
+    color: white;
+    border-color: transparent;
+}
+
+/* IDENTIDAD VISUAL MORADO Y AZUL */
+
+.encabezado {
+    background: linear-gradient(110deg, #54266F, #3478B8);
+}
+
+.marca-icono {
+    border-color: #B99AD8;
+    color: #ffffff;
+}
+
+.encabezado p {
+    color: #DCC9F0;
+}
+
+.etiqueta {
+    border-color: #B99AD8;
+    color: #F1EAF8;
+}
+
+.subtitulo,
+.numero,
+.nivel-numero {
+    color: #8054A8;
+}
+
+.boton-principal,
+.boton-secundario {
+    background: linear-gradient(110deg, #54266F, #3478B8);
+    border: none;
+}
+
+.boton-principal:hover,
+.boton-secundario:hover {
+    background: linear-gradient(110deg, #402052, #245D91);
+}
+
+.nivel.seleccionado {
+    background: linear-gradient(110deg, #54266F, #3478B8);
+    border-color: #B99AD8;
+}
+
+.nivel.seleccionado > span:last-child {
+    color: #E9DDF5;
+}
+
+.info-card > span {
+    color: #8054A8;
+}
+
+.estadistica strong {
+    color: #54266F;
+}
+
+#tablero button {
+    background: #54266F;
+    border-color: #B99AD8;
+}
+
+.panel-juego {
+    box-shadow: 0 8px 25px rgba(84, 38, 111, 0.08);
+}
+
+input:focus {
+    outline: 2px solid rgba(128, 84, 168, 0.25);
+    border-color: #8054A8;
+}
+
+/* ========================================
+   RANKING CONCÉNTRESE BL
+======================================== */
+
+.seccion-ranking {
+    margin: 45px auto;
+    padding: 30px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(84, 38, 111, 0.08);
+}
+
+.encabezado-ranking {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-ranking h2 {
+    color: var(--morado);
+    margin: 10px 0;
+}
+
+.encabezado-ranking p {
+    color: var(--gris);
+}
+
+.filtros-ranking {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filtros-ranking div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtros-ranking label {
+    color: var(--texto);
+    font-weight: bold;
+}
+
+.filtros-ranking select {
+    padding: 11px 15px;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    background: var(--lavanda);
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.tabla-ranking {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-ranking table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.tabla-ranking th {
+    background: var(--morado);
+    color: white;
+    padding: 14px 10px;
+}
+
+.tabla-ranking td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto);
+}
+
+.tabla-ranking tbody tr:nth-child(even) {
+    background: var(--lavanda);
+}
+
+.mensaje-ranking {
+    text-align: center;
+    color: var(--gris);
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .seccion-ranking {
+        padding: 18px 10px;
+    }
+
+    .tabla-ranking th,
+    .tabla-ranking td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   PODIO DEL RANKING
+======================================== */
+
+.tabla-ranking tbody tr.puesto-oro {
+    background: #FFF5D6;
+    font-weight: bold;
+}
+
+.tabla-ranking tbody tr.puesto-plata {
+    background: #F0F0F5;
+    font-weight: bold;
+}
+
+.tabla-ranking tbody tr.puesto-bronce {
+    background: #FBE9DD;
+    font-weight: bold;
+}
+
+.posicion-ranking {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nombre-ranking {
+    color: var(--morado) !important;
+    font-weight: bold;
+}
+
+.mensaje-ranking {
+    padding: 15px;
+    background: var(--lavanda);
+    border-radius: 12px;
+    color: var(--morado);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* MENSAJE DE NUEVO RECORD */
+
+.mensaje-record {
+    margin: 18px 0;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid #DCC9F0;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+/* ========================================
+   PERFIL DEL JUGADOR
+======================================== */
+
+.seccion-perfil {
+    margin: 45px auto;
+    padding: 30px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(84, 38, 111, 0.08);
+}
+
+.encabezado-perfil {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-perfil h2 {
+    color: var(--morado);
+    margin: 10px 0;
+}
+
+.encabezado-perfil p {
+    color: var(--gris);
+}
+
+.consulta-perfil {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.consulta-perfil p {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.consulta-perfil .boton-principal {
+    max-width: 320px;
+    margin: 15px auto;
+}
+
+.estadisticas-perfil {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.dato-perfil {
+    padding: 22px 12px;
+    text-align: center;
+    background: var(--lavanda);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+.dato-perfil span {
+    display: block;
+    color: var(--gris);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.dato-perfil strong {
+    display: block;
+    color: var(--morado);
+    font-size: 28px;
+}
+
+.dato-perfil small {
+    display: block;
+    color: var(--gris);
+    margin-top: 8px;
+}
+
+.mensaje-perfil {
+    text-align: center;
+    color: var(--morado);
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .seccion-perfil {
+        padding: 20px 12px;
+    }
+
+    .estadisticas-perfil {
+        grid-template-columns: 1fr;
+    }
+}
